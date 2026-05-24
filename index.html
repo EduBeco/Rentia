@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matriz de Posicionamiento Estratégico - RENTIA</title>
+    <title>Benchmarking Rentia</title>
     <style>
         * {
             box-sizing: border-box;
@@ -50,21 +50,21 @@
             color: #5A6A85;
         }
 
-        /* Layout with table for maximum rendering safety */
-        .layout-table {
+        /* Responsive Layout Container using safe block fallbacks */
+        .layout-container {
             width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 30px;
         }
 
-        .matrix-cell {
-            width: 70%;
+        .matrix-block {
+            width: 68%;
+            display: inline-block;
             vertical-align: top;
-            padding-right: 30px;
+            padding-right: 25px;
         }
 
-        .legend-cell {
-            width: 30%;
+        .legend-block {
+            width: 31%;
+            display: inline-block;
             vertical-align: top;
         }
 
@@ -88,13 +88,13 @@
         }
 
         .axis-label {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             fill: #5A6A85;
         }
 
         .quadrant-title {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: bold;
             fill: #CBD5E0;
             letter-spacing: 1px;
@@ -105,10 +105,9 @@
             cursor: pointer;
         }
 
-        /* CRITICAL FIX: Explicit transform-origin set on centers to prevent erratic orbital canvas scaling */
         .node-group circle {
             transition: transform 0.25s ease-in-out, stroke-width 0.25s ease-in-out;
-            transform-origin: 0px 0px; /* SVG local coordinate space */
+            transform-origin: 0px 0px;
         }
 
         .node-group text {
@@ -136,6 +135,9 @@
         .node-agency circle.node-main-circle { fill: #FEEBC8; stroke: #DD6B20; stroke-width: 2; }
         .node-agency .node-text { fill: #DD6B20; }
 
+        .node-reference circle.node-main-circle { fill: #EDF2F7; stroke: #718096; stroke-width: 2; stroke-dasharray: 3 3; }
+        .node-reference .node-text { fill: #718096; font-style: italic; }
+
         .node-rentia circle.node-main-circle { fill: #00C896; stroke: #1A2B48; stroke-width: 3; }
         .node-rentia .node-text { fill: #1A2B48; font-weight: bold; font-size: 13px; }
 
@@ -157,7 +159,6 @@
             border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 20px;
-            height: 100%;
         }
 
         .legend-title {
@@ -193,6 +194,7 @@
         .badge-pos { background-color: #E2E8F0; border: 1px solid #A0AEC0; }
         .badge-dis { background-color: #DCE6F1; border: 1px solid #2B6CB0; }
         .badge-age { background-color: #FEEBC8; border: 1px solid #DD6B20; }
+        .badge-ref { background-color: #EDF2F7; border: 1px solid #718096; border-style: dashed; }
 
         .item-title {
             font-size: 12px;
@@ -215,131 +217,193 @@
             color: #94A3B8;
             font-weight: 500;
         }
+
+        /* MOBILE VERTICAL RESPONSIVENESS STYLES */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+            
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            header {
+                margin-bottom: 25px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .matrix-block {
+                width: 100%;
+                display: block;
+                padding-right: 0;
+                margin-bottom: 25px;
+            }
+
+            .legend-block {
+                width: 100%;
+                display: block;
+            }
+            
+            /* Increase node accessibility spacing slightly for smaller mobile touchpoints */
+            .node-group text {
+                font-size: 11px;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>Matriz de Posicionamiento Competitivo: <span>RENTIA</span></h1>
-        <p class="subtitle">El "Océano Azul" de la Certeza Técnica frente a los Clasificados y Portales tradicionales en Lima</p>
+        <h1><span>Benchmarking Rentia</span></h1>
+        <p class="subtitle">Análisis de competidores y portales inmobiliarios tradicionales</p>
     </header>
 
-    <table class="layout-table">
-        <tr>
-            <!-- Matrix Display Column -->
-            <td class="matrix-cell">
-                <svg class="matrix-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Grid Background Guidelines -->
-                    <rect x="50" y="50" width="250" height="250" fill="#f1f5f9" opacity="0.4"/>
-                    <rect x="300" y="50" width="250" height="250" fill="#ecfdf5" opacity="0.4"/>
-                    <rect x="50" y="300" width="250" height="250" fill="#f8fafc" opacity="0.4"/>
-                    <rect x="300" y="300" width="250" height="250" fill="#fffaf0" opacity="0.4"/>
+    <div class="layout-container">
+        <!-- Matrix Display Block (Stays TOP on Mobile) -->
+        <div class="matrix-block">
+            <svg class="matrix-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid Background Guidelines -->
+                <rect x="50" y="50" width="250" height="250" fill="#f1f5f9" opacity="0.4"/>
+                <rect x="300" y="50" width="250" height="250" fill="#ecfdf5" opacity="0.4"/>
+                <rect x="50" y="300" width="250" height="250" fill="#f8fafc" opacity="0.4"/>
+                <rect x="300" y="300" width="250" height="250" fill="#fffaf0" opacity="0.4"/>
 
-                    <!-- Quadrant Background Text labels -->
-                    <text x="65" y="75" class="quadrant-title">REVISIÓN DOCUMENTAL</text>
-                    <text x="315" y="75" class="quadrant-title" style="fill: #10b981;">AUDITORÍA INTEGRAL (OCÉANO AZUL)</text>
-                    <text x="65" y="540" class="quadrant-title">CLASIFICADOS BÁSICOS</text>
-                    <text x="315" y="540" class="quadrant-title">CORRETAJE COMISIONISTA</text>
+                <!-- Quadrant Background Text labels -->
+                <text x="65" y="75" class="quadrant-title">PORTALES INMOBILIARIOS</text>
+                <text x="315" y="75" class="quadrant-title" style="fill: #10b981;">ACOMPAÑAMIENTO ESPECÍFICO EN ALQUILERES</text>
+                <text x="65" y="540" class="quadrant-title">MERCADO TRADICIONAL INFORMAL</text>
+                <text x="315" y="540" class="quadrant-title">INTERMEDIACIÓN OPERATIVA</text>
 
-                    <!-- Main Axes -->
-                    <!-- Vertical Axis (Eje Y: Validación de Confianza) -->
-                    <line x1="300" y1="560" x2="300" y2="40" class="axis-line"/>
-                    <polygon points="300,32 295,45 305,45" class="axis-arrow"/>
-                    
-                    <!-- Horizontal Axis (Eje X: Alcance Operativo) -->
-                    <line x1="40" y1="300" x2="560" y2="300" class="axis-line"/>
-                    <polygon points="568,300 555,295 555,305" class="axis-arrow"/>
+                <!-- Main Axes -->
+                <!-- Vertical Axis (Eje Y) -->
+                <line x1="300" y1="560" x2="300" y2="40" class="axis-line"/>
+                <polygon points="300,32 295,45 305,45" class="axis-arrow"/>
+                
+                <!-- Horizontal Axis (Eje X) -->
+                <line x1="40" y1="300" x2="560" y2="300" class="axis-line"/>
+                <polygon points="568,300 555,295 555,305" class="axis-arrow"/>
 
-                    <!-- Axis Labels -->
-                    <text x="310" y="48" class="axis-label" style="font-weight: 700; fill: #1A2B48;">ALTA VALIDACIÓN TÉCNICA Y LEGAL</text>
-                    <text x="310" y="575" class="axis-label">Baja Verificación (Informal / Asumida)</text>
-                    <text x="410" y="290" class="axis-label" style="font-weight: 700; fill: #1A2B48;">AUDITORÍA EN CAMPO / ACTIVA</text>
-                    <text x="45" y="290" class="axis-label">Clasificados Pasivos (Anuncios)</text>
+                <!-- FIXED MULTI-LINE AXIS LABELS: Clean split into two tspans to ensure no overflow outside the canvas borders -->
+                <!-- Vertical Axis Label (Top) -->
+                <text x="312" y="42" class="axis-label" style="font-weight: 700; fill: #1A2B48;">
+                    <tspan x="312" dy="0">ALTO TRÁFICO WEB Y POSICIONAMIENTO</tspan>
+                    <tspan x="312" dy="14">(Mercado peruano)</tspan>
+                </text>
+                
+                <!-- Vertical Axis Label (Bottom) -->
+                <text x="312" y="565" class="axis-label">
+                    <tspan x="312" dy="0">Bajo Tráfico Web</tspan>
+                    <tspan x="312" dy="14">/ Nicho Local</tspan>
+                </text>
 
-                    <!-- CORRECTED INTERACTIVE NODES: 
-                         To allow clean CSS transforms in standard SVG canvases, the coordinate translation is placed directly 
-                         on the <g> wrapper, keeping the nested <circle> coordinate centered perfectly at cx="0" cy="0". -->
-                    
-                    <!-- 1. Portales Posicionados (Cuadrante Inferior Izquierdo) -->
-                    <g class="node-group node-traditional" transform="translate(110, 480)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Marketplace</text>
-                    </g>
-                    <g class="node-group node-traditional" transform="translate(140, 410)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Urbania / Adondevivir</text>
-                    </g>
+                <!-- Horizontal Axis Label (Right) -->
+                <text x="345" y="272" class="axis-label" style="font-weight: 700; fill: #1A2B48;">
+                    <tspan x="420" dy="0">ACOMPAÑAMIENTO ESPECÍFICO</tspan>
+                    <tspan x="420" dy="14">(Contratos y personalización)</tspan>
+                </text>
+                
+                <!-- Horizontal Axis Label (Left) -->
+                <text x="45" y="272" class="axis-label">
+                    <tspan x="45" dy="0">Generalistas</tspan>
+                    <tspan x="45" dy="14">/ Sin Acompañamiento</tspan>
+                </text>
 
-                    <!-- 2. Portales Nuevos / Disruptivos -->
-                    <g class="node-group node-disruptive" transform="translate(160, 340)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Babilonia / Properati</text>
-                    </g>
-                    <g class="node-group node-disruptive" transform="translate(120, 210)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Alquilando (Fintech)</text>
-                    </g>
-                    <g class="node-group node-disruptive" transform="translate(230, 250)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="-125" y="4" class="node-text">Roommates (Lifestyle)</text>
-                    </g>
+                <!-- Nodes Coordinates (Structured Translation Grid) -->
+                <!-- 1. Portales Generalistas Masivos -->
+                <g class="node-group node-traditional" transform="translate(75, 90)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Facebook Marketplace</text>
+                </g>
+                <g class="node-group node-traditional" transform="translate(110, 140)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Urbania / Adondevivir</text>
+                </g>
+                <g class="node-group node-traditional" transform="translate(130, 240)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Babilonia / Properati</text>
+                </g>
 
-                    <!-- 3. Agencias / Corredores Inmobiliarios -->
-                    <g class="node-group node-agency" transform="translate(460, 420)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Agencias Boutique</text>
-                    </g>
-                    <g class="node-group node-agency" transform="translate(390, 490)">
-                        <circle cx="0" cy="0" r="13" class="node-main-circle"/>
-                        <text x="20" y="4" class="node-text">Corredores Independientes</text>
-                    </g>
+                <!-- 2. Portales Específicos de Alquiler / Nicho -->
+                <g class="node-group node-disruptive" transform="translate(420, 380)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Alquilando</text>
+                </g>
+                <g class="node-group node-disruptive" transform="translate(390, 460)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Roommates Lima</text>
+                </g>
 
-                    <!-- 4. RENTIA (Cuadrante Superior Derecho - DESTACADO Y CON GLOW ANIMADO) -->
-                    <g class="node-group node-rentia" transform="translate(450, 120)">
-                        <!-- Active animated background pulse inside SVG space -->
-                        <circle cx="0" cy="0" r="18" fill="none" stroke="#00C896" stroke-width="2" class="pulse-circle"/>
-                        <circle cx="0" cy="0" r="18" class="node-main-circle"/>
-                        <text x="26" y="5" class="node-text">RENTIA (MVP Concierge)</text>
-                    </g>
-                </svg>
-            </td>
+                <!-- 3. Intermediación Operativa Tradicional -->
+                <g class="node-group node-agency" transform="translate(450, 320)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Agencias</text>
+                </g>
+                <g class="node-group node-agency" transform="translate(360, 420)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Corredores Independientes</text>
+                </g>
 
-            <!-- Legend and Insights Column -->
-            <td class="legend-cell">
-                <div class="legend-box">
-                    <div class="legend-title">Lectura Estratégica</div>
-                    
-                    <div class="legend-item">
-                        <span class="color-badge badge-rentia"></span>
-                        <div class="item-title">RENTIA (Auditor Técnico)</div>
-                        <div class="item-desc">Se posiciona en exclusiva en el cuadrante de alta verificación y acción en campo. No compite por volumen de anuncios, sino por <strong>certeza e inspección de arquitectos</strong>.</div>
-                    </div>
+                <!-- 4. Referencia Extranjera -->
+                <g class="node-group node-reference" transform="translate(490, 100)">
+                    <circle cx="0" cy="0" r="13" class="node-main-circle"/>
+                    <text x="20" y="4" class="node-text">Idealista</text>
+                </g>
 
-                    <div class="legend-item">
-                        <span class="color-badge badge-pos"></span>
-                        <div class="item-title">Portales Masivos</div>
-                        <div class="item-desc">Alto volumen de tráfico, pero atrapados en "Clasificados Pasivos". Tienen motores robustos, pero cero control sobre estafas o fallas físicas del inmueble.</div>
-                    </div>
+                <!-- 5. Rentia -->
+                <g class="node-group node-rentia" transform="translate(500, 200)">
+                    <circle cx="0" cy="0" r="18" fill="none" stroke="#00C896" stroke-width="2" class="pulse-circle"/>
+                    <circle cx="0" cy="0" r="18" class="node-main-circle"/>
+                    <text x="26" y="5" class="node-text">Rentia</text>
+                </g>
+            </svg>
+        </div>
 
-                    <div class="legend-item">
-                        <span class="color-badge badge-dis"></span>
-                        <div class="item-title">Portales Nuevos / Fintech</div>
-                        <div class="item-desc">Mejoran la interfaz o automatizan el papeleo legal a distancia (scoring digital), pero siguen sin pisar el departamento real.</div>
-                    </div>
-
-                    <div class="legend-item">
-                        <span class="color-badge badge-age"></span>
-                        <div class="item-title">Corredores Tradicionales</div>
-                        <div class="item-desc">Van a la cancha a mostrar el depa, pero tienen un conflicto de interés crítico: ocultan las fallas con tal de cerrar su comisión rápido. No son auditores neutrales.</div>
-                    </div>
+        <!-- Legend and Insights Block (Stays BOTTOM on Mobile) -->
+        <div class="legend-block">
+            <div class="legend-box">
+                <div class="legend-title">Lectura Estratégica</div>
+                
+                <div class="legend-item">
+                    <span class="color-badge badge-rentia"></span>
+                    <div class="item-title">Rentia</div>
+                    <div class="item-desc">Máximo nivel de <strong>Acompañamiento Específico</strong> estructurado (revisión de contratos, análisis económico, validación de identidad).</div>
                 </div>
-            </td>
-        </tr>
-    </table>
+
+                <div class="legend-item">
+                    <span class="color-badge badge-pos"></span>
+                    <div class="item-title">Portales Generalistas</div>
+                    <div class="item-desc"><strong>Facebook Marketplace</strong>, Urbania y Adondevivir lideran en tráfico web peruano masivo, pero su servicio es totalmente desasistido y no especializado en alquileres.</div>
+                </div>
+
+                <div class="legend-item">
+                    <span class="color-badge badge-dis"></span>
+                    <div class="item-title">Portales Específicos</div>
+                    <div class="item-desc">Ofrecen flujos dirigidos al alquiler, pero poseen un bajo volumen de tráfico actual. Alquilando se enfoca en Colombia y Roommates Lima es solo para roomates. </div>
+                </div>
+
+                <div class="legend-item">
+                    <span class="color-badge badge-age"></span>
+                    <div class="item-title">Agencias Inmobiliarias</div>
+                    <div class="item-desc">Intermediación presencial operativa atomizada, enfocada en la muestra física del inmueble con mediana rigurosidad. Poco escalable.</div>
+                </div>
+
+                <div class="legend-item">
+                    <span class="color-badge badge-ref"></span>
+                    <div class="item-title">Idealista (España)</div>
+                    <div class="item-desc">Líder internacional en tráfico europeo. Referencia en usabilidad y flujos digitales especializados de alquiler.</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <footer>
-        RENTIA &copy; 2026 | Documento de Validación de Enfoque y Modelo de Negocio PropTech
+        Rentia &copy; 2026 | Documento de Validación de Enfoque y Posicionamiento de Mercado
     </footer>
 </div>
 
